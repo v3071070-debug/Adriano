@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adriano Coffee — Coffee every day ☕ Бишкек</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #1c1410;
+  --espresso:  #2e1f12;
+  --roast:     #4a2e18;
+  --latte:     #b07840;
+  --latte-l:   #d09850;
+  --sand:      #f0e4d0;
+  --sand-l:    #faf4ec;
+  --mist:      #e4d8c8;
+  --sage:      #4a5c3a;
+  --rust:      #8c3a20;
+  --gray:      #7a6a58;
+  --white:     #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--sand-l);color:var(--ink);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:66px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(252,247,240,0);
+  transition:background .4s,box-shadow .4s;
+}
+nav.scrolled{background:rgba(252,247,240,.96);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(44,31,18,.07)}
+.nav-logo{
+  font-family:'DM Serif Display',serif;font-size:22px;letter-spacing:-.3px;
+  color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+  transition:color .3s;
+}
+nav.scrolled .nav-logo{color:var(--espresso)}
+.nav-logo-badge{
+  width:28px;height:28px;background:var(--latte);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+  font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
+  color:rgba(255,255,255,.65);text-decoration:none;transition:color .2s;
+}
+nav.scrolled .nav-links a{color:var(--gray)}
+.nav-links a:hover{color:var(--latte)!important}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-tel{
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.55);
+  text-decoration:none;transition:color .2s;
+}
+nav.scrolled .nav-tel{color:var(--gray)}
+.nav-tel:hover{color:var(--latte)!important}
+.nav-btn{
+  background:var(--latte);color:var(--white);
+  padding:9px 22px;border-radius:100px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.nav-btn:hover{background:var(--latte-l);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hbg span{width:22px;height:2px;background:var(--white);border-radius:2px;display:block;transition:all .3s}
+nav.scrolled .hbg span{background:var(--espresso)}
+.mob-nav{
+  display:none;position:fixed;top:66px;left:0;right:0;z-index:199;
+  background:var(--sand-l);border-bottom:1px solid var(--mist);
+  padding:20px 32px 28px;flex-direction:column;gap:0;
+  box-shadow:0 8px 32px rgba(44,31,18,.1);
+}
+.mob-nav.open{display:flex}
+.mob-nav a{
+  font-size:14px;font-weight:600;letter-spacing:.5px;color:var(--espresso);
+  text-decoration:none;padding:14px 0;border-bottom:1px solid var(--mist);
+  transition:color .2s;
+}
+.mob-nav a:hover{color:var(--latte)}
+.mob-nav a:last-child{border-bottom:none}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:flex-end;
+  background:var(--espresso);position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 70% at 60% 40%,rgba(176,120,64,.22) 0%,transparent 65%),
+             radial-gradient(ellipse 50% 50% at 10% 80%,rgba(74,46,24,.4) 0%,transparent 60%),
+             linear-gradient(160deg,#1c1410 0%,#2e1f12 50%,#1a0e08 100%);
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse at 50% 50%,black 30%,transparent 75%);
+}
+.hero-circle{
+  position:absolute;top:-100px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  border:1px solid rgba(176,120,64,.12);
+  animation:spin 40s linear infinite;
+}
+.hero-circle::before{
+  content:'';position:absolute;inset:60px;border-radius:50%;
+  border:1px solid rgba(176,120,64,.08);
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.hero-inner{
+  position:relative;z-index:2;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:flex-end;
+  padding:0 60px 80px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:100px;padding:7px 18px;
+  margin-bottom:28px;width:fit-content;
+  animation:fadeUp .9s .2s both;
+}
+.hero-tag-dot{width:6px;height:6px;background:var(--latte);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-tag span{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.hero-h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(50px,7.5vw,100px);line-height:.93;letter-spacing:-2px;
+  color:var(--white);margin-bottom:10px;
+  animation:fadeUp .9s .4s both;
+}
+.hero-h1 em{font-style:italic;color:var(--latte)}
+.hero-sub{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:clamp(16px,2vw,22px);color:rgba(255,255,255,.4);
+  margin-bottom:28px;animation:fadeUp .9s .5s both;
+}
+.hero-desc{
+  font-size:14px;font-weight:300;line-height:1.85;
+  color:rgba(255,255,255,.45);max-width:440px;
+  margin-bottom:40px;animation:fadeUp .9s .6s both;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .9s .75s both}
+.btn-latte{
+  background:var(--latte);color:var(--white);
+  padding:13px 30px;border-radius:100px;
+  font-size:13px;font-weight:700;letter-spacing:.4px;
+  border:none;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .25s;
+}
+.btn-latte:hover{background:var(--latte-l);transform:translateY(-2px);box-shadow:0 8px 28px rgba(176,120,64,.35)}
+.btn-ghost{
+  background:transparent;color:rgba(255,255,255,.7);
+  padding:13px 30px;border-radius:100px;
+  font-size:13px;font-weight:600;
+  border:1px solid rgba(255,255,255,.2);
+  cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .25s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);color:var(--white)}
+
+.hero-right{display:flex;flex-direction:column;gap:14px;animation:fadeUp .9s .5s both}
+.hero-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  border-radius:16px;padding:22px 24px;
+  display:flex;align-items:center;gap:18px;
+  transition:background .2s;
+}
+.hero-card:hover{background:rgba(255,255,255,.1)}
+.hero-card-icon{font-size:28px;flex-shrink:0}
+.hero-card-num{
+  font-family:'DM Serif Display',serif;font-size:26px;
+  color:var(--latte);line-height:1;margin-bottom:3px;
+}
+.hero-card-label{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.3px}
+.hero-awards{
+  background:rgba(176,120,64,.15);border:1px solid rgba(176,120,64,.25);
+  border-radius:16px;padding:18px 24px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-awards-icon{font-size:22px}
+.hero-awards-text{font-size:12px;font-weight:700;color:var(--latte);letter-spacing:.3px;line-height:1.5}
+
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;
+  animation:fadeIn 1s 1.6s both;
+}
+.hero-scroll-bar{width:1px;height:50px;background:linear-gradient(to bottom,var(--latte),transparent);animation:scrollPulse 2s infinite}
+@keyframes scrollPulse{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-scroll-txt{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.22)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;padding:14px 0;background:var(--latte)}
+.ticker-track{display:flex;animation:ticker 20s linear infinite;white-space:nowrap}
+.ticker-item{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:14px;color:var(--white);padding:0 32px;
+  display:inline-flex;align-items:center;gap:14px;
+}
+.ticker-item::after{content:'✦';font-style:normal;font-size:10px;opacity:.6}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── ABOUT ── */
+#about{padding:110px 60px;background:var(--sand-l)}
+.about-inner{max-width:1200px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.sec-tag{
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--latte);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-tag::before{content:'';width:28px;height:1px;background:var(--latte)}
+.sec-h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(36px,4vw,54px);line-height:1.08;letter-spacing:-1px;
+  color:var(--espresso);margin-bottom:22px;
+}
+.sec-h2 em{font-style:italic;color:var(--latte)}
+.about-text{font-size:14px;font-weight:300;line-height:1.9;color:var(--gray);margin-bottom:14px}
+.about-pullquote{
+  margin:28px 0;padding:20px 24px;
+  background:rgba(176,120,64,.07);
+  border-left:3px solid var(--latte);
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:17px;color:var(--espresso);line-height:1.55;
+}
+.about-feats{display:flex;flex-direction:column;gap:0;margin-top:32px}
+.about-feat{
+  display:flex;gap:18px;padding:18px 0;
+  border-bottom:1px solid var(--mist);
+  transition:padding-left .2s;
+}
+.about-feat:hover{padding-left:8px}
+.feat-icon{
+  width:42px;height:42px;background:var(--espresso);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.feat-title{font-weight:700;font-size:14px;color:var(--espresso);margin-bottom:3px}
+.feat-desc{font-size:12px;color:var(--gray);line-height:1.6}
+
+.about-right{position:relative}
+.about-img{
+  aspect-ratio:3/4;background:linear-gradient(145deg,var(--roast),var(--espresso));
+  border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-size:100px;overflow:hidden;position:relative;
+}
+.about-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(28,20,16,.75) 100%);
+}
+.about-img-caption{
+  position:absolute;bottom:28px;left:24px;right:24px;z-index:2;
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:16px;color:var(--sand);line-height:1.5;
+}
+.about-badge{
+  position:absolute;top:-16px;right:-16px;
+  background:var(--sage);border-radius:14px;padding:18px 20px;
+  box-shadow:0 12px 32px rgba(28,20,16,.2);
+}
+.badge-num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--sand);line-height:1}
+.badge-txt{font-size:10px;color:rgba(240,228,208,.6);letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--mist);margin-top:32px;
+}
+.astat{padding:20px 16px;text-align:center;border-right:1px solid var(--mist);transition:background .2s}
+.astat:last-child{border-right:none}
+.astat:hover{background:rgba(176,120,64,.05)}
+.astat-n{font-family:'DM Serif Display',serif;font-size:32px;color:var(--espresso);line-height:1;margin-bottom:5px}
+.astat-l{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray)}
+
+/* ── MENU ── */
+#menu{padding:110px 60px;background:var(--espresso)}
+.menu-inner{max-width:1200px;margin:0 auto}
+.sec-h2-light{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(36px,4vw,54px);letter-spacing:-1px;
+  color:var(--sand);margin-bottom:14px;line-height:1.08;
+}
+.sec-h2-light em{font-style:italic;color:var(--latte)}
+.sec-desc-light{font-size:14px;font-weight:300;color:rgba(240,228,208,.4);max-width:440px;margin:0 auto;line-height:1.75}
+.menu-sec-head{text-align:center;margin-bottom:52px}
+.sec-tag-c{
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--latte);display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;
+}
+.sec-tag-c::before,.sec-tag-c::after{content:'';width:28px;height:1px;background:var(--latte);opacity:.4}
+
+.menu-tabs{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:44px;
+}
+.mtab{
+  padding:9px 22px;border-radius:100px;
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  background:transparent;color:rgba(240,228,208,.4);
+  border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:all .2s;
+}
+.mtab.active,.mtab:hover{background:var(--latte);color:var(--white);border-color:var(--latte)}
+
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mcrd{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;overflow:hidden;transition:all .3s;cursor:default;
+}
+.mcrd:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);border-color:rgba(176,120,64,.3)}
+.mcrd-img{
+  height:180px;
+  background:linear-gradient(135deg,var(--roast),var(--espresso));
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;position:relative;overflow:hidden;
+}
+.mcrd-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(28,20,16,.5) 100%)}
+.mcrd-body{padding:20px}
+.mcrd-cat{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--latte);margin-bottom:8px}
+.mcrd-name{font-family:'DM Serif Display',serif;font-size:18px;color:var(--sand);margin-bottom:8px;line-height:1.2}
+.mcrd-desc{font-size:12px;font-weight:300;color:rgba(240,228,208,.4);line-height:1.65;margin-bottom:16px}
+.mcrd-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+.mcrd-price{font-family:'DM Serif Display',serif;font-size:18px;color:var(--latte)}
+.mcrd-badge{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(255,255,255,.1);color:rgba(240,228,208,.35);border-radius:100px}
+
+/* ── COMBO ── */
+#combo{padding:110px 60px;background:var(--sand)}
+.combo-inner{max-width:1200px;margin:0 auto}
+.combo-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.combo-img-wrap{position:relative}
+.combo-img{
+  background:linear-gradient(145deg,#3a2412,#1c1008);
+  border-radius:20px;padding:48px;
+  display:flex;flex-direction:column;gap:0;
+}
+.combo-img-title{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:22px;color:var(--sand);margin-bottom:24px;padding-bottom:20px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.combo-rows{display:flex;flex-direction:column;gap:0}
+.combo-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);
+  transition:padding-left .2s;
+}
+.combo-row:hover{padding-left:6px}
+.combo-row:last-child{border-bottom:none}
+.combo-row-name{font-size:14px;color:rgba(240,228,208,.75);font-weight:400}
+.combo-row-price{font-family:'DM Serif Display',serif;font-size:16px;color:var(--latte)}
+.combo-badge-wrap{
+  position:absolute;bottom:-20px;right:-20px;
+  background:var(--latte);border-radius:14px;padding:18px 22px;
+  box-shadow:0 12px 32px rgba(176,120,64,.35);
+  text-align:center;
+}
+.combo-badge-time{font-family:'DM Serif Display',serif;font-size:20px;color:var(--white)}
+.combo-badge-sub{font-size:10px;color:rgba(255,255,255,.65);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+.combo-right .sec-tag{margin-bottom:16px}
+.combo-h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(34px,3.5vw,50px);letter-spacing:-1px;
+  color:var(--espresso);margin-bottom:20px;line-height:1.1;
+}
+.combo-h2 em{font-style:italic;color:var(--latte)}
+.combo-text{font-size:14px;font-weight:300;line-height:1.9;color:var(--gray);margin-bottom:28px}
+.combo-days{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(176,120,64,.1);border:1px solid rgba(176,120,64,.2);
+  border-radius:100px;padding:8px 18px;
+  font-size:12px;font-weight:700;color:var(--latte);
+  margin-bottom:32px;letter-spacing:.3px;
+}
+
+/* ── LOVERS ── */
+#lovers{
+  padding:110px 60px;
+  background:var(--espresso);
+  position:relative;overflow:hidden;
+}
+#lovers::before{
+  content:'A';position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:480px;color:rgba(255,255,255,.025);line-height:1;pointer-events:none;
+}
+.lovers-inner{max-width:1200px;margin:0 auto}
+.lovers-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+.lovers-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;padding:40px;
+  position:relative;overflow:hidden;
+}
+.lovers-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(176,120,64,.15) 0%,transparent 70%);
+}
+.lovers-card-icon{font-size:40px;margin-bottom:20px}
+.lovers-card-title{
+  font-family:'DM Serif Display',serif;font-size:28px;
+  color:var(--sand);margin-bottom:14px;line-height:1.2;
+}
+.lovers-card-title em{font-style:italic;color:var(--latte)}
+.lovers-card-desc{font-size:14px;font-weight:300;color:rgba(240,228,208,.45);line-height:1.8;margin-bottom:28px}
+.lovers-perks{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.lovers-perk{
+  display:flex;align-items:center;gap:14px;
+  font-size:13px;color:rgba(240,228,208,.7);
+}
+.lovers-perk::before{content:'✓';color:var(--latte);font-weight:700;font-size:14px;flex-shrink:0}
+.lovers-right .sec-tag{margin-bottom:16px}
+.lovers-h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(34px,3.5vw,50px);color:var(--sand);letter-spacing:-1px;
+  margin-bottom:20px;line-height:1.1;
+}
+.lovers-h2 em{font-style:italic;color:var(--latte)}
+.lovers-text{font-size:14px;font-weight:300;color:rgba(240,228,208,.45);line-height:1.85;margin-bottom:28px}
+.lovers-steps{display:flex;flex-direction:column;gap:0}
+.l-step{
+  display:flex;gap:20px;padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.l-step-num{
+  font-family:'DM Serif Display',serif;font-size:32px;
+  color:rgba(176,120,64,.3);flex-shrink:0;line-height:1;padding-top:2px;
+}
+.l-step-title{font-weight:700;font-size:14px;color:var(--sand);margin-bottom:4px}
+.l-step-desc{font-size:12px;color:rgba(240,228,208,.4);line-height:1.6}
+
+/* ── REVIEWS ── */
+#reviews{padding:110px 60px;background:var(--sand-l)}
+.reviews-inner{max-width:1200px;margin:0 auto}
+.rev-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px}
+.rev-rating{text-align:right}
+.rev-big{font-family:'DM Serif Display',serif;font-size:68px;color:var(--espresso);line-height:1;letter-spacing:-2px}
+.rev-stars{color:var(--latte);font-size:18px;margin:4px 0}
+.rev-count{font-size:11px;color:var(--gray);letter-spacing:.5px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rcrd{
+  background:var(--white);padding:28px;border-radius:16px;
+  border:1px solid var(--mist);transition:all .3s;
+}
+.rcrd:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(44,31,18,.08);border-color:var(--latte)}
+.rcrd-quote{font-family:'DM Serif Display',serif;font-size:38px;color:var(--latte);line-height:1;margin-bottom:12px}
+.rcrd-text{font-size:13px;font-weight:300;color:var(--ink);line-height:1.8;margin-bottom:20px;font-style:italic}
+.rcrd-foot{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--mist)}
+.rcrd-av{width:36px;height:36px;background:var(--espresso);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--sand);font-family:'DM Serif Display',serif;flex-shrink:0}
+.rcrd-name{font-weight:700;font-size:13px;color:var(--espresso)}
+.rcrd-src{font-size:10px;color:var(--gray);margin-top:2px;letter-spacing:.3px}
+
+/* ── LOCATIONS ── */
+#locations{padding:110px 60px;background:var(--sand)}
+.loc-inner{max-width:1200px;margin:0 auto}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.lcrd{
+  background:var(--white);border-radius:16px;padding:28px;
+  border:1.5px solid var(--mist);transition:all .3s;cursor:default;
+}
+.lcrd:hover{border-color:var(--latte);transform:translateY(-4px);box-shadow:0 16px 40px rgba(44,31,18,.1)}
+.lcrd-num{font-family:'DM Serif Display',serif;font-style:italic;font-size:13px;color:var(--latte);margin-bottom:18px}
+.lcrd-name{font-family:'DM Serif Display',serif;font-size:19px;color:var(--espresso);margin-bottom:8px;line-height:1.2}
+.lcrd-addr{font-size:13px;font-weight:300;color:var(--gray);margin-bottom:16px;line-height:1.5}
+.lcrd-hours{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--latte);padding-top:14px;border-top:1px solid var(--mist);
+  display:flex;align-items:center;gap:8px;
+}
+.lcrd-hours::before{content:'';width:6px;height:6px;background:var(--sage);border-radius:50%;flex-shrink:0;animation:blink 2s infinite}
+.lcrd.special{background:var(--espresso);border-color:var(--espresso)}
+.lcrd.special .lcrd-name{color:var(--sand)}
+.lcrd.special .lcrd-addr{color:rgba(240,228,208,.5)}
+.lcrd.special .lcrd-hours{color:var(--latte-l);border-top-color:rgba(255,255,255,.08)}
+
+/* ── BOOKING ── */
+#booking{padding:110px 60px;background:var(--espresso)}
+.booking-inner{max-width:1000px;margin:0 auto}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.booking-left-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(34px,3.5vw,50px);color:var(--sand);letter-spacing:-1px;margin-bottom:18px;line-height:1.1;
+}
+.booking-left-title em{font-style:italic;color:var(--latte)}
+.booking-left p{font-size:14px;font-weight:300;color:rgba(240,228,208,.4);line-height:1.8;margin-bottom:32px}
+.b-items{display:flex;flex-direction:column;gap:0}
+.b-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.b-ico{width:38px;height:38px;background:rgba(255,255,255,.06);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.b-lbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:4px}
+.b-val{font-size:13px;color:rgba(240,228,208,.7)}
+.b-val a{color:var(--latte);text-decoration:none}
+.bform{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:36px;
+}
+.bform-title{font-family:'DM Serif Display',serif;font-size:24px;color:var(--sand);margin-bottom:4px}
+.bform-sub{font-size:12px;color:rgba(255,255,255,.3);margin-bottom:26px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.finp,.fsel,.ftxt{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:var(--sand);padding:12px 16px;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:13px;outline:none;
+  transition:border-color .2s;-webkit-appearance:none;
+}
+.fsel option{background:var(--espresso)}
+.finp:focus,.fsel:focus,.ftxt:focus{border-color:var(--latte)}
+.finp::placeholder,.ftxt::placeholder{color:rgba(240,228,208,.2)}
+.ftxt{min-height:90px;resize:vertical}
+.fsub{
+  width:100%;background:var(--latte);color:var(--white);
+  padding:13px;border-radius:100px;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;
+  border:none;cursor:pointer;margin-top:6px;
+  transition:all .2s;letter-spacing:.3px;
+}
+.fsub:hover{background:var(--latte-l);transform:translateY(-2px);box-shadow:0 8px 24px rgba(176,120,64,.3)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:60px 60px 36px}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;
+  padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:32px;
+}
+.foot-logo{font-family:'DM Serif Display',serif;font-size:26px;color:var(--sand);margin-bottom:4px}
+.foot-slogan{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:16px;font-style:italic}
+.foot-desc{font-size:13px;font-weight:300;color:rgba(255,255,255,.3);line-height:1.7;margin-bottom:22px;max-width:260px}
+.foot-socials{display:flex;gap:8px}
+.foot-soc{
+  width:34px;height:34px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:rgba(255,255,255,.35);text-decoration:none;
+  transition:all .2s;
+}
+.foot-soc:hover{background:var(--latte);border-color:var(--latte);color:var(--white)}
+.foot-col-h{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:18px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-links a{font-size:13px;font-weight:300;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--latte)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-copy{font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.3px}
+.foot-award{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(176,120,64,.12);border:1px solid rgba(176,120,64,.2);
+  border-radius:100px;padding:6px 16px;
+}
+.foot-award span{font-size:11px;color:var(--latte);font-weight:700;letter-spacing:.5px}
+
+/* ── FLOAT ── */
+.float{
+  position:fixed;bottom:28px;right:28px;z-index:100;
+  background:var(--latte);color:var(--white);
+  padding:11px 22px;border-radius:100px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 8px 28px rgba(176,120,64,.4);
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+  transition:all .2s;animation:floatAnim 3s ease-in-out infinite;
+}
+.float:hover{background:var(--latte-l);transform:translateY(-3px)}
+@keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s,transform .75s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+/* ── MOBILE ── */
+@media(max-width:960px){
+  nav{padding:0 24px}
+  .nav-links,.nav-right{display:none}
+  .hbg{display:flex}
+  .hero-inner{grid-template-columns:1fr;padding:0 28px 60px;gap:40px}
+  .hero-right{display:none}
+  .hero-h1{font-size:clamp(44px,12vw,68px)}
+  #about,#menu,#combo,#lovers,#reviews,#locations,#booking{padding:72px 24px}
+  .about-grid,.combo-grid,.lovers-grid,.booking-grid{grid-template-columns:1fr;gap:48px}
+  .about-right,.combo-img-wrap{display:none}
+  .menu-grid,.rev-grid,.loc-grid{grid-template-columns:1fr;gap:12px}
+  .foot-top{grid-template-columns:1fr;gap:32px}
+  footer{padding:48px 24px 28px}
+  .about-stats{grid-template-columns:1fr 1fr 1fr}
+  .rev-header{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(max-width:600px){
+  .hero-btns{flex-direction:column}
+  .btn-latte,.btn-ghost{width:100%;justify-content:center}
+  .fr{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-badge">☕</div>
+    Adriano Coffee
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#combo">Завтраки</a></li>
+    <li><a href="#lovers">Карта</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#locations">Филиалы</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+996555222573" class="nav-tel">0555 222 573</a>
+    <a href="#booking" class="nav-btn">Забронировать</a>
+  </div>
+  <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#about">О нас</a>
+  <a href="#menu">Меню</a>
+  <a href="#combo">Комбо-завтраки</a>
+  <a href="#lovers">Adriano Lovers Card</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#locations">Филиалы</a>
+  <a href="#booking" style="color:var(--latte)">Забронировать стол</a>
+  <a href="tel:+996555222573">0555 222 573</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <div class="hero-tag-dot"></div>
+        <span>Coffee every day · 7 филиалов · Бишкек</span>
+      </div>
+      <h1 class="hero-h1">
+        Coffee<br>
+        <em>every</em><br>
+        day
+      </h1>
+      <p class="hero-sub">Сеть кофеен с характером</p>
+      <p class="hero-desc">Самый вкусный кофе на территории Азии, неповторимый интерьер, итальянская кухня и американские закуски. Лучшая кофейня Бишкека 2022 и 2025 по версии 2ГИС.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-latte">Открыть меню →</a>
+        <a href="#booking" class="btn-ghost">Забронировать стол</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-icon">🏆</div>
+        <div>
+          <div class="hero-card-num">2025</div>
+          <div class="hero-card-label">Лучшая кофейня · 2ГИС</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">⭐</div>
+        <div>
+          <div class="hero-card-num">4.5</div>
+          <div class="hero-card-label">1 360 отзывов · Google</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🕗</div>
+        <div>
+          <div class="hero-card-num">07:30</div>
+          <div class="hero-card-label">Открываемся · Закрываемся в 02:00</div>
+        </div>
+      </div>
+      <div class="hero-awards">
+        <div class="hero-awards-icon">🎖️</div>
+        <div class="hero-awards-text">Лучшая кофейня 2022 & 2025<br>по версии 2ГИС · Бишкек</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-bar"></div>
+    <div class="hero-scroll-txt">Scroll</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Coffee every day</span>
+    <span class="ticker-item">Итальянская кухня</span>
+    <span class="ticker-item">Американские закуски</span>
+    <span class="ticker-item">Комбо-завтраки</span>
+    <span class="ticker-item">7 филиалов</span>
+    <span class="ticker-item">Adriano Lovers Card</span>
+    <span class="ticker-item">Лучшая кофейня 2025</span>
+    <span class="ticker-item">Открыто до 02:00</span>
+    <span class="ticker-item">Coffee every day</span>
+    <span class="ticker-item">Итальянская кухня</span>
+    <span class="ticker-item">Американские закуски</span>
+    <span class="ticker-item">Комбо-завтраки</span>
+    <span class="ticker-item">7 филиалов</span>
+    <span class="ticker-item">Adriano Lovers Card</span>
+    <span class="ticker-item">Лучшая кофейня 2025</span>
+    <span class="ticker-item">Открыто до 02:00</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="sec-tag">О нас</div>
+        <h2 class="sec-h2">Самый вкусный кофе<br>на территории <em>Азии</em></h2>
+        <p class="about-text">Adriano Coffee — это сеть уютных кофеен с неповторимым интерьером в каждом филиале. Мы варим кофе с любовью, готовим итальянскую кухню и американские закуски, и создаём атмосферу, куда хочется возвращаться снова.</p>
+        <p class="about-text">У нас прекрасная чайная коллекция, эксклюзивные кондитерские изделия, бесплатный Wi-Fi и индивидуальный набор плюсов в каждом из 7 филиалов.</p>
+        <div class="about-pullquote">"7 филиалов по городу Бишкек и целая команда любителей своего дела 🤎"</div>
+        <div class="about-feats">
+          <div class="about-feat">
+            <div class="feat-icon">☕</div>
+            <div>
+              <div class="feat-title">Авторский кофе</div>
+              <p class="feat-desc">Варим только из отборных зёрен. Капучино, латте, флэт-уайт, матча, айс-кофе и многое другое.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">🍳</div>
+            <div>
+              <div class="feat-title">Завтраки с 07:30</div>
+              <p class="feat-desc">Английский и турецкий завтраки, сырники, шакшука — начинаем раньше всех в городе.</p>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="feat-icon">💻</div>
+            <div>
+              <div class="feat-title">Пространство для работы</div>
+              <p class="feat-desc">Wi-Fi, уютные кабинки, тихая атмосфера — идеально для работы с ноутбуком.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right reveal rd1">
+        <div class="about-img">☕
+          <div class="about-img-caption">"Неповторимый и уютный интерьер, прекрасная чайная коллекция, эксклюзивные кондитерские изделия."</div>
+        </div>
+        <div class="about-badge">
+          <div class="badge-num">2025</div>
+          <div class="badge-txt">Лучшая кофейня</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-stats reveal" style="margin-top:48px">
+      <div class="astat"><div class="astat-n">7</div><div class="astat-l">Филиалов</div></div>
+      <div class="astat"><div class="astat-n">4.5★</div><div class="astat-l">Рейтинг</div></div>
+      <div class="astat"><div class="astat-n">02:00</div><div class="astat-l">Закрытие</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-inner">
+    <div class="menu-sec-head reveal">
+      <div class="sec-tag-c">Кухня</div>
+      <h2 class="sec-h2-light">Меню <em>Adriano</em></h2>
+      <p class="sec-desc-light">Итальянская кухня, американские закуски и лучший кофе в городе</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="mtab active" onclick="fMenu(this,'all')">Всё</button>
+      <button class="mtab" onclick="fMenu(this,'breakfast')">Завтраки</button>
+      <button class="mtab" onclick="fMenu(this,'coffee')">Кофе</button>
+      <button class="mtab" onclick="fMenu(this,'main')">Горячее</button>
+      <button class="mtab" onclick="fMenu(this,'salad')">Салаты</button>
+      <button class="mtab" onclick="fMenu(this,'dessert')">Десерты</button>
+    </div>
+    <div class="menu-grid reveal" id="menuGrid">
+      <div class="mcrd" data-cat="breakfast">
+        <div class="mcrd-img">🥞</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Завтрак</div>
+          <div class="mcrd-name">Сырники со сметаной</div>
+          <p class="mcrd-desc">Нежные сырники, взбитый йогурт. На выбор: джем, сметана или сгущёнка.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 280 с</span><span class="mcrd-badge">Хит</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="breakfast">
+        <div class="mcrd-img">🍳</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Завтрак</div>
+          <div class="mcrd-name">Шакшука</div>
+          <p class="mcrd-desc">Яйцо в соусе на шакшуке, петрушка, деревенский хлеб со сливочным маслом и зеленью.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 320 с</span><span class="mcrd-badge">Популярно</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="breakfast">
+        <div class="mcrd-img">🥟</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Горячее · Завтрак</div>
+          <div class="mcrd-name">Вареники с грибами</div>
+          <p class="mcrd-desc">Вареники с картошкой и грибами, молоко, трюфельная паста, петрушка.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 350 с</span><span class="mcrd-badge">Шеф</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="coffee">
+        <div class="mcrd-img">☕</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Кофе</div>
+          <div class="mcrd-name">Капучино / Латте</div>
+          <p class="mcrd-desc">Авторский кофе из отборных зёрен. Капучино, латте, флэт-уайт, ристретто.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 150 с</span><span class="mcrd-badge">Наш выбор</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="coffee">
+        <div class="mcrd-img">🍵</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Напиток</div>
+          <div class="mcrd-name">Матча латте / Айс-кофе</div>
+          <p class="mcrd-desc">Матча, айс-кофе, горячий шоколад, смузи, свежевыжатые соки и молочные коктейли.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 200 с</span><span class="mcrd-badge">Trending</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="salad">
+        <div class="mcrd-img">🥗</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Салат</div>
+          <div class="mcrd-name">Греческий салат</div>
+          <p class="mcrd-desc">Свежие помидоры, огурцы, листья салата, сыр фета, лук шалот, маслины. Перепелиные яйца, греческий соус.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 340 с</span><span class="mcrd-badge">Свежее</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="salad">
+        <div class="mcrd-img">🥩</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Салат · Горячее</div>
+          <div class="mcrd-name">Боул с бон-филе</div>
+          <p class="mcrd-desc">Бон-филе, баклажаны, помидоры, листья салата, лолло росса, сырные шарики, соус «Устричный» и «Свит Чили».</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 450 с</span><span class="mcrd-badge">Сытно</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="main">
+        <div class="mcrd-img">🍔</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Горячее</div>
+          <div class="mcrd-name">Бургеры и стейки</div>
+          <p class="mcrd-desc">Авторские бургеры, сочные стейки, паста, том-ям и другие горячие блюда на любой вкус.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 480 с</span><span class="mcrd-badge">Популярно</span></div>
+        </div>
+      </div>
+      <div class="mcrd" data-cat="dessert">
+        <div class="mcrd-img">🎂</div>
+        <div class="mcrd-body">
+          <div class="mcrd-cat">Десерт</div>
+          <div class="mcrd-name">Эксклюзивные кондитерские изделия</div>
+          <p class="mcrd-desc">Авторские торты, пирожные и выпечка от кондитеров Adriano. Меняем ассортимент каждую неделю.</p>
+          <div class="mcrd-foot"><span class="mcrd-price">от 220 с</span><span class="mcrd-badge">Must try</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO -->
+<section id="combo">
+  <div class="combo-inner">
+    <div class="combo-grid">
+      <div class="combo-img-wrap reveal">
+        <div class="combo-img">
+          <div class="combo-img-title">Комбо-завтраки Adriano</div>
+          <div class="combo-rows">
+            <div class="combo-row"><span class="combo-row-name">☕ Капучино + Сырники</span><span class="combo-row-price">от 380 с</span></div>
+            <div class="combo-row"><span class="combo-row-name">🍳 Шакшука + Латте</span><span class="combo-row-price">от 420 с</span></div>
+            <div class="combo-row"><span class="combo-row-name">🥞 Вафли + Кофе</span><span class="combo-row-price">от 350 с</span></div>
+            <div class="combo-row"><span class="combo-row-name">🥗 Салат + Американо</span><span class="combo-row-price">от 400 с</span></div>
+            <div class="combo-row"><span class="combo-row-name">🎂 Десерт + Чай</span><span class="combo-row-price">от 300 с</span></div>
+          </div>
+        </div>
+        <div class="combo-badge-wrap">
+          <div class="combo-badge-time">08:00–11:00</div>
+          <div class="combo-badge-sub">Пн – Пт</div>
+        </div>
+      </div>
+      <div class="combo-right reveal rd1">
+        <div class="sec-tag">Специальное предложение</div>
+        <h2 class="combo-h2">Комбо-<em>завтраки</em><br>каждое утро</h2>
+        <p class="combo-text">Приглашаем на Комбо-завтраки каждый день с 8:00 до 11:00 с понедельника по пятницу. Выбирай любимые сочетания блюд и напитков по специальной цене.</p>
+        <div class="combo-days">🕗 Пн–Пт · 08:00 — 11:00</div>
+        <p class="combo-text" style="margin-bottom:32px">Комбо-завтраки действуют на всех филиалах: Исанова 87, Чуй 127, Мира 29, Юнусалиева 171/1, Ибраимова 103 и других.</p>
+        <a href="#booking" class="btn-latte">Забронировать стол →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVERS CARD -->
+<section id="lovers">
+  <div class="lovers-inner">
+    <div class="lovers-grid">
+      <div class="reveal">
+        <div class="lovers-card">
+          <div class="lovers-card-icon">💳</div>
+          <div class="lovers-card-title">Adriano<br><em>Lovers Card</em></div>
+          <p class="lovers-card-desc">Бесплатная карта для всех гостей. Накапливай бонусы при каждом визите и оплачивай ими следующие заказы.</p>
+          <div class="lovers-perks">
+            <div class="lovers-perk">10% от суммы заказа — на карту</div>
+            <div class="lovers-perk">Бесплатно — просто заполни анкету</div>
+            <div class="lovers-perk">Работает во всех 7 филиалах</div>
+            <div class="lovers-perk">Накопленным можно оплачивать заказы</div>
+          </div>
+          <a href="#booking" class="btn-latte">Получить карту →</a>
+        </div>
+      </div>
+      <div class="lovers-right reveal rd1">
+        <div class="sec-tag" style="color:var(--latte)">Программа лояльности</div>
+        <h2 class="lovers-h2">Стань частью<br>команды <em>Adriano</em></h2>
+        <p class="lovers-text">Adriano Lovers Card — это не просто скидка. Это возможность стать частью сообщества людей, которые любят хороший кофе и ценят уютные места.</p>
+        <div class="lovers-steps">
+          <div class="l-step">
+            <div class="l-step-num">01</div>
+            <div>
+              <div class="l-step-title">Заполни анкету</div>
+              <p class="l-step-desc">Попроси карту у любого бариста в любом филиале Adriano — это бесплатно.</p>
+            </div>
+          </div>
+          <div class="l-step">
+            <div class="l-step-num">02</div>
+            <div>
+              <div class="l-step-title">Показывай при оплате</div>
+              <p class="l-step-desc">10% от каждого заказа автоматически зачисляются на твою карту.</p>
+            </div>
+          </div>
+          <div class="l-step">
+            <div class="l-step-num">03</div>
+            <div>
+              <div class="l-step-title">Трать бонусы</div>
+              <p class="l-step-desc">Накопленными бонусами можно оплачивать заказы во всей сети Adriano.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="rev-header reveal">
+      <div>
+        <div class="sec-tag">Отзывы гостей</div>
+        <h2 class="sec-h2">Что говорят о нас</h2>
+      </div>
+      <div class="rev-rating">
+        <div class="rev-big">4.5</div>
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-count">1 360 отзывов · Google Maps</div>
+      </div>
+    </div>
+    <div class="rev-grid reveal">
+      <div class="rcrd">
+        <div class="rcrd-quote">"</div>
+        <p class="rcrd-text">We've been there for a second time and I truly understand why people are in love with this place! The food is delicious, the waiters are polite, and the atmosphere is pleasant. Absolutely recommend!</p>
+        <div class="rcrd-foot">
+          <div class="rcrd-av">A</div>
+          <div>
+            <div class="rcrd-name">A. Kanimetova</div>
+            <div class="rcrd-src">Google Maps · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="rcrd">
+        <div class="rcrd-quote">"</div>
+        <p class="rcrd-text">Классный сервис! Персонал очень доброжелательный и внимательный. Спасибо за атмосферу и отношение к гостям.</p>
+        <div class="rcrd-foot">
+          <div class="rcrd-av">V</div>
+          <div>
+            <div class="rcrd-name">Vivre</div>
+            <div class="rcrd-src">Google Maps · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="rcrd">
+        <div class="rcrd-quote">"</div>
+        <p class="rcrd-text">New Adriano on Yunusalieva has excellent location. The place is really nice and not as crowded. Separate smoking area, good coffee, decent wifi. Staff is very polite and attentive.</p>
+        <div class="rcrd-foot">
+          <div class="rcrd-av">T</div>
+          <div>
+            <div class="rcrd-name">TripAdvisor Guest</div>
+            <div class="rcrd-src">TripAdvisor · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <div class="loc-inner">
+    <div class="reveal">
+      <div class="sec-tag">7 кофеен в городе</div>
+      <h2 class="sec-h2">Найди ближайший<br><em>Adriano</em></h2>
+    </div>
+    <div class="loc-grid reveal">
+      <div class="lcrd">
+        <div class="lcrd-num">— 01</div>
+        <div class="lcrd-name">Adriano · Юнусалиева</div>
+        <div class="lcrd-addr">просп. Юнусалиева, 171/1<br>Блошиный рынок</div>
+        <div class="lcrd-hours">Открыто до 02:00</div>
+      </div>
+      <div class="lcrd">
+        <div class="lcrd-num">— 02</div>
+        <div class="lcrd-name">Adriano · Чуй</div>
+        <div class="lcrd-addr">просп. Чуй, 127<br>Свердловский район</div>
+        <div class="lcrd-hours">07:30 — 24:00 · Ежедневно</div>
+      </div>
+      <div class="lcrd">
+        <div class="lcrd-num">— 03</div>
+        <div class="lcrd-name">Adriano · Исанова</div>
+        <div class="lcrd-addr">ул. Исанова, 87<br>угол просп. Чуй</div>
+        <div class="lcrd-hours">08:00 — 24:00 · Ежедневно</div>
+      </div>
+      <div class="lcrd">
+        <div class="lcrd-num">— 04</div>
+        <div class="lcrd-name">Adriano · Мира</div>
+        <div class="lcrd-addr">просп. Мира, 29<br>Центр города</div>
+        <div class="lcrd-hours">08:00 — 24:00 · Ежедневно</div>
+      </div>
+      <div class="lcrd">
+        <div class="lcrd-num">— 05</div>
+        <div class="lcrd-name">Adriano · Ибраимова</div>
+        <div class="lcrd-addr">ул. Ибраимова, 103<br>Октябрьский район</div>
+        <div class="lcrd-hours">08:00 — 24:00 · Ежедневно</div>
+      </div>
+      <div class="lcrd special">
+        <div class="lcrd-num">+ 2 филиала</div>
+        <div class="lcrd-name">И ещё 2 кофейни</div>
+        <div class="lcrd-addr">По всему Бишкеку<br>Instagram для актуальных адресов</div>
+        <div class="lcrd-hours"><a href="https://instagram.com/adriano_coffee" target="_blank" style="color:var(--latte-l);text-decoration:none">@adriano_coffee →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-grid">
+      <div class="reveal">
+        <div class="sec-tag" style="color:var(--latte)">Забронировать стол</div>
+        <h2 class="booking-left-title">Ждём тебя<br>в <em>Adriano</em></h2>
+        <p>Заполни форму и мы подберём лучшее время и место в удобном для тебя филиале.</p>
+        <div class="b-items">
+          <div class="b-item">
+            <div class="b-ico">📞</div>
+            <div>
+              <div class="b-lbl">Телефон</div>
+              <div class="b-val"><a href="tel:+996555222573">0555 222 573</a></div>
+            </div>
+          </div>
+          <div class="b-item">
+            <div class="b-ico">💬</div>
+            <div>
+              <div class="b-lbl">WhatsApp</div>
+              <div class="b-val"><a href="https://wa.me/996555222573" target="_blank">Написать в WhatsApp</a></div>
+            </div>
+          </div>
+          <div class="b-item">
+            <div class="b-ico">📸</div>
+            <div>
+              <div class="b-lbl">Instagram</div>
+              <div class="b-val"><a href="https://instagram.com/adriano_coffee" target="_blank">@adriano_coffee</a></div>
+            </div>
+          </div>
+          <div class="b-item">
+            <div class="b-ico">🕗</div>
+            <div>
+              <div class="b-lbl">Режим работы</div>
+              <div class="b-val">Ежедневно 07:30 — 02:00</div>
+            </div>
+          </div>
+          <div class="b-item">
+            <div class="b-ico">🛵</div>
+            <div>
+              <div class="b-lbl">Доставка</div>
+              <div class="b-val"><a href="https://nambafood.kg/adriano" target="_blank">Namba Food · Доставка</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bform reveal rd1">
+        <div class="bform-title">Забронировать</div>
+        <div class="bform-sub">Ответим в течение 30 минут</div>
+        <form onsubmit="hSubmit(event)">
+          <div class="fr">
+            <div class="fg"><label class="flbl">Имя</label><input type="text" class="finp" placeholder="Айдай"></div>
+            <div class="fg"><label class="flbl">Телефон</label><input type="tel" class="finp" placeholder="0700 000 000"></div>
+          </div>
+          <div class="fg">
+            <label class="flbl">Филиал</label>
+            <select class="fsel">
+              <option value="" disabled selected>Выберите филиал</option>
+              <option>Юнусалиева, 171/1</option>
+              <option>пр. Чуй, 127</option>
+              <option>ул. Исанова, 87</option>
+              <option>пр. Мира, 29</option>
+              <option>ул. Ибраимова, 103</option>
+              <option>Любой ближайший</option>
+            </select>
+          </div>
+          <div class="fr">
+            <div class="fg"><label class="flbl">Дата</label><input type="text" class="finp" placeholder="Пятница, вечер"></div>
+            <div class="fg">
+              <label class="flbl">Гостей</label>
+              <select class="fsel">
+                <option>1–2</option><option>3–4</option><option>5–6</option><option>7+ (банкет)</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label class="flbl">Пожелания</label><textarea class="ftxt" placeholder="Кальян, повод, особые пожелания..."></textarea></div>
+          <button type="submit" class="fsub">Забронировать стол ☕</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo">Adriano Coffee</div>
+        <div class="foot-slogan">Coffee every day</div>
+        <p class="foot-desc">Сеть уютных кофеен с неповторимым интерьером. Итальянская кухня, американские закуски, лучший кофе. 7 филиалов по всему Бишкеку.</p>
+        <div class="foot-socials">
+          <a href="https://instagram.com/adriano_coffee" class="foot-soc" target="_blank">📷</a>
+          <a href="https://wa.me/996555222573" class="foot-soc" target="_blank">💬</a>
+          <a href="https://nambafood.kg/adriano" class="foot-soc" target="_blank">🛵</a>
+          <a href="tel:+996555222573" class="foot-soc">📞</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-h">Меню</div>
+        <ul class="foot-links">
+          <li><a href="#menu">Завтраки</a></li>
+          <li><a href="#menu">Кофе и напитки</a></li>
+          <li><a href="#menu">Горячие блюда</a></li>
+          <li><a href="#menu">Салаты</a></li>
+          <li><a href="#menu">Десерты</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-h">Компания</div>
+        <ul class="foot-links">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#combo">Комбо-завтраки</a></li>
+          <li><a href="#lovers">Lovers Card</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#locations">Все филиалы</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-h">Контакты</div>
+        <ul class="foot-links">
+          <li><a href="tel:+996555222573">0555 222 573</a></li>
+          <li><a href="https://wa.me/996555222573" target="_blank">WhatsApp</a></li>
+          <li><a href="https://instagram.com/adriano_coffee" target="_blank">@adriano_coffee</a></li>
+          <li><a href="https://nambafood.kg/adriano" target="_blank">Доставка Namba Food</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2025 Adriano Coffee · Сеть кофеен · Бишкек</div>
+      <div class="foot-award">
+        <span>🏆 Лучшая кофейня 2022 & 2025 · 2ГИС</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#booking" class="float">☕ Забронировать</a>
+
+<script>
+// Nav
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>50);
+});
+// Hamburger
+document.getElementById('hbg').addEventListener('click',()=>{
+  document.getElementById('mobNav').classList.toggle('open');
+});
+document.querySelectorAll('.mob-nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('mobNav').classList.remove('open');
+}));
+// Reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Menu filter
+function fMenu(btn,cat){
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.mcrd').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+// Form
+function hSubmit(e){
+  e.preventDefault();
+  const b=e.target.querySelector('.fsub');
+  b.textContent='✓ Заявка принята — скоро свяжемся!';
+  b.style.background='var(--sage)';
+  setTimeout(()=>{b.textContent='Забронировать стол ☕';b.style.background='';},4000);
+}
+</script>
+</body>
+</html>
